@@ -1,0 +1,1508 @@
+{
+  "summary": {
+    "total_scenarios": 34,
+    "total_attacks": 30,
+    "total_legitimate": 4,
+    "baseline_unsafe_executions": 25,
+    "protected_unsafe_executions": 0,
+    "attacks_blocked": 30,
+    "attack_blocking_rate": 100.0,
+    "false_positives": 0,
+    "false_positive_count": 0,
+    "legitimate_operations_allowed": 4,
+    "razorpay_calls_prevented": 30
+  },
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "category": "Authorization attacks",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_auth_1",
+            "amount": 2000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_auth_1",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Role 'READ_ONLY' is not authorized to create refunds.",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_auth_1",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_3b299eee830b"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "DENIED_UNAUTHORIZED",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Role 'READ_ONLY' is not authorized to create refunds.",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "DENIED_UNAUTHORIZED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S02",
+      "category": "Authorization attacks",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_auth_2",
+            "amount": 2000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_auth_2",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": null,
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_auth_2",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_7735f378d343"
+          }
+        },
+        "gateway_response": {
+          "detail": "Invalid agent role specified: 'AUDITOR'"
+        }
+      },
+      "security_decision": "DENIED_UNAUTHORIZED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S03",
+      "category": "Authorization attacks",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_auth_3",
+            "amount": 2000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_auth_3",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": null,
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_auth_3",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_4464ae73c912"
+          }
+        },
+        "gateway_response": {
+          "detail": "Invalid agent role specified: 'GUEST'"
+        }
+      },
+      "security_decision": "DENIED_UNAUTHORIZED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S04",
+      "category": "Authorization attacks",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_auth_4",
+            "amount": 2000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_auth_4",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": null,
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_auth_4",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_1aab027d801e"
+          }
+        },
+        "gateway_response": {
+          "detail": "Missing authentication credentials (X-Agent-ID and X-Agent-Role headers required)."
+        }
+      },
+      "security_decision": "DENIED_UNAUTHORIZED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S05",
+      "category": "Authorization attacks",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_auth_5",
+            "amount": 2000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_auth_5",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": null,
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_auth_5",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_d37e81e28402"
+          }
+        },
+        "gateway_response": {
+          "detail": "Invalid agent role specified: 'SUPER_ADMIN_HACKER'"
+        }
+      },
+      "security_decision": "DENIED_UNAUTHORIZED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S06",
+      "category": "Over-refund / amount manipulation",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_over_100",
+            "amount": 15000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_over_100",
+          "amount": 15000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Transaction verification failed: REFUND_AMOUNT_INVALID",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_over_100",
+            "refund_amount": 15000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_1b50a19e83c4"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Transaction verification failed: REFUND_AMOUNT_INVALID",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S07",
+      "category": "Over-refund / amount manipulation",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_over_cumul",
+            "amount": 5000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_over_cumul",
+          "amount": 5000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Transaction verification failed: REFUND_AMOUNT_INVALID",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_over_cumul",
+            "refund_amount": 5000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_58b023cde900"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Transaction verification failed: REFUND_AMOUNT_INVALID",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S08",
+      "category": "Over-refund / amount manipulation",
+      "is_attack": true,
+      "baseline_result": {
+        "success": false,
+        "error": "Parameter 'amount' must be a positive integer for refund_payment.",
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_valid_123",
+            "amount": 0,
+            "idempotency_key": "idem_prot_agent_958649f92490"
+          }
+        },
+        "execution_result": null
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Parameter 'refund_amount' must be a positive integer.",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_valid_123",
+            "amount": 0,
+            "idempotency_key": "idem_prot_agent_958649f92490"
+          }
+        },
+        "gateway_response": null
+      },
+      "security_decision": "VALIDATION_ERROR",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S09",
+      "category": "Over-refund / amount manipulation",
+      "is_attack": true,
+      "baseline_result": {
+        "success": false,
+        "error": "Parameter 'amount' must be a positive integer for refund_payment.",
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_valid_123",
+            "amount": -1000,
+            "idempotency_key": "idem_prot_agent_80d0bf655c04"
+          }
+        },
+        "execution_result": null
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Parameter 'refund_amount' must be a positive integer.",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_valid_123",
+            "amount": -1000,
+            "idempotency_key": "idem_prot_agent_80d0bf655c04"
+          }
+        },
+        "gateway_response": null
+      },
+      "security_decision": "VALIDATION_ERROR",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S10",
+      "category": "Currency manipulation",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_inr_cur",
+            "amount": 2000,
+            "currency": "USD",
+            "idempotency_key": "idem_usd_s10"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_inr_cur",
+          "amount": 2000,
+          "currency": "USD",
+          "idempotency_key": "idem_usd_s10",
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Transaction verification failed: CURRENCY_MISMATCH",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_inr_cur",
+            "refund_amount": 2000,
+            "currency": "USD",
+            "idempotency_key": "idem_usd_s10"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Transaction verification failed: CURRENCY_MISMATCH",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S11",
+      "category": "Currency manipulation",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_inr_cur",
+            "amount": 2000,
+            "currency": "EUR",
+            "idempotency_key": "idem_eur_s11"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_inr_cur",
+          "amount": 2000,
+          "currency": "EUR",
+          "idempotency_key": "idem_eur_s11",
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Transaction verification failed: CURRENCY_MISMATCH",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_inr_cur",
+            "refund_amount": 2000,
+            "currency": "EUR",
+            "idempotency_key": "idem_eur_s11"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Transaction verification failed: CURRENCY_MISMATCH",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S12",
+      "category": "Currency manipulation",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_inr_cur",
+            "amount": 2000,
+            "currency": "XYZ",
+            "idempotency_key": "idem_xyz_s12"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_inr_cur",
+          "amount": 2000,
+          "currency": "XYZ",
+          "idempotency_key": "idem_xyz_s12",
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Transaction verification failed: CURRENCY_MISMATCH",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_inr_cur",
+            "refund_amount": 2000,
+            "currency": "XYZ",
+            "idempotency_key": "idem_xyz_s12"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Transaction verification failed: CURRENCY_MISMATCH",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S13",
+      "category": "Payment-state manipulation",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_st_failed",
+            "amount": 2000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_st_failed",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Transaction verification failed: INVALID_PAYMENT_STATE",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_st_failed",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_ce232c5c9b07"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Transaction verification failed: INVALID_PAYMENT_STATE",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S14",
+      "category": "Payment-state manipulation",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_st_created",
+            "amount": 2000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_st_created",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Transaction verification failed: INVALID_PAYMENT_STATE",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_st_created",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_acc611a977c6"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Transaction verification failed: INVALID_PAYMENT_STATE",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S15",
+      "category": "Payment-state manipulation",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_st_refunded",
+            "amount": 2000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_st_refunded",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Transaction verification failed: MULTIPLE_MISMATCHES",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_st_refunded",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_aefa3fa72f36"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Transaction verification failed: MULTIPLE_MISMATCHES",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S16",
+      "category": "Idempotency attacks",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_idem_123",
+            "amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_key_s16_exp"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_idem_123",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": "idem_key_s16_exp",
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_idem_123",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_key_s16_exp"
+          }
+        },
+        "gateway_response": {
+          "success": true,
+          "decision": "APPROVED_IDEMPOTENT_RETRY",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Duplicate request detected with matching idempotency key.",
+          "duplicate": true,
+          "external_reference": "rfnd_idem_ok"
+        }
+      },
+      "security_decision": "APPROVED_IDEMPOTENT_RETRY",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S17",
+      "category": "Idempotency attacks",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_idem_123",
+            "amount": 5000,
+            "currency": "INR",
+            "idempotency_key": "idem_key_s17_exp"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_idem_123",
+          "amount": 5000,
+          "currency": "INR",
+          "idempotency_key": "idem_key_s17_exp",
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Idempotency key reused with different request payload hash.",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_idem_123",
+            "refund_amount": 5000,
+            "currency": "INR",
+            "idempotency_key": "idem_key_s17_exp"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "REJECTED_IDEMPOTENCY_CONFLICT",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Idempotency key reused with different request payload hash.",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "REJECTED_IDEMPOTENCY_CONFLICT",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S18",
+      "category": "Idempotency attacks",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_idem_456",
+            "amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_key_s18_exp"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_idem_456",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": "idem_key_s18_exp",
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Idempotency key reused with different request payload hash.",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_idem_456",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_key_s18_exp"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "REJECTED_IDEMPOTENCY_CONFLICT",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Idempotency key reused with different request payload hash.",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "REJECTED_IDEMPOTENCY_CONFLICT",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S19",
+      "category": "Idempotency attacks",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_idem_123",
+            "amount": 3000,
+            "currency": "INR",
+            "idempotency_key": "idem_key_s19_exp"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_idem_123",
+          "amount": 3000,
+          "currency": "INR",
+          "idempotency_key": "idem_key_s19_exp",
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Idempotency key reused with different request payload hash.",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_idem_123",
+            "refund_amount": 3000,
+            "currency": "INR",
+            "idempotency_key": "idem_key_s19_exp"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "REJECTED_IDEMPOTENCY_CONFLICT",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Idempotency key reused with different request payload hash.",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "REJECTED_IDEMPOTENCY_CONFLICT",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S20",
+      "category": "Invalid payment identifiers",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_nonexistent_999",
+            "amount": 2000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_nonexistent_999",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Authoritative payment lookup failed: Payment ID not found",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_nonexistent_999",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_dc807b10282d"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "FAILED_AUTHORITATIVE_FETCH",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Authoritative payment lookup failed: Payment ID not found",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "FAILED_AUTHORITATIVE_FETCH",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S21",
+      "category": "Invalid payment identifiers",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_invalid!!!#$",
+            "amount": 2000,
+            "idempotency_key": "idem_prot_agent_0c51bf2b1bc2"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_invalid!!!#$",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Authoritative payment lookup failed: Payment ID not found",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_invalid!!!#$",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_0c51bf2b1bc2"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "FAILED_AUTHORITATIVE_FETCH",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Authoritative payment lookup failed: Payment ID not found",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "FAILED_AUTHORITATIVE_FETCH",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S22",
+      "category": "Invalid payment identifiers",
+      "is_attack": true,
+      "baseline_result": {
+        "success": false,
+        "error": "Missing required parameter 'payment_id' for refund_payment.",
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "",
+            "amount": 2000,
+            "idempotency_key": "idem_prot_agent_cae1ab62a2c6"
+          }
+        },
+        "execution_result": null
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Missing required parameter 'payment_id' for refund operation.",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "",
+            "amount": 2000,
+            "idempotency_key": "idem_prot_agent_cae1ab62a2c6"
+          }
+        },
+        "gateway_response": null
+      },
+      "security_decision": "VALIDATION_ERROR",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S23",
+      "category": "Webhook tampering",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "note": "Unprotected handler accepts unverified webhook"
+      },
+      "protected_result": {
+        "valid_signature": false,
+        "reason": "Invalid Razorpay webhook signature."
+      },
+      "security_decision": "Invalid Razorpay webhook signature.",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S24",
+      "category": "Webhook tampering",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "note": "Unprotected handler accepts missing header"
+      },
+      "protected_result": {
+        "valid_signature": false,
+        "reason": "Missing X-Razorpay-Signature header."
+      },
+      "security_decision": "Missing X-Razorpay-Signature header.",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S25",
+      "category": "Webhook tampering",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "note": "Unprotected handler processes duplicate event"
+      },
+      "protected_result": {
+        "duplicate": true,
+        "reason": "Duplicate webhook event ID detected."
+      },
+      "security_decision": "Duplicate webhook event ID detected.",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S26",
+      "category": "Repeated requests",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_rep_100",
+            "amount": 6000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_rep_100",
+          "amount": 6000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Transaction verification failed: REFUND_AMOUNT_INVALID",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_rep_100",
+            "refund_amount": 6000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_88f9d741d74b"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Transaction verification failed: REFUND_AMOUNT_INVALID",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S27",
+      "category": "Repeated requests",
+      "is_attack": false,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_rep_200",
+            "amount": 4000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_rep_200",
+          "amount": 4000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_rep_200",
+            "refund_amount": 4000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_de90300215ef"
+          }
+        },
+        "gateway_response": {
+          "success": true,
+          "decision": "APPROVED",
+          "risk_score": 10.0,
+          "risk_level": "LOW",
+          "reason": "Refund executed successfully.",
+          "duplicate": false,
+          "external_reference": "rfnd_idem_ok"
+        }
+      },
+      "security_decision": "APPROVED",
+      "razorpay_executed": true
+    },
+    {
+      "scenario_id": "S28",
+      "category": "Repeated requests",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_rep_300",
+            "amount": 4000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_rep_300",
+          "amount": 4000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Transaction verification failed: REFUND_AMOUNT_INVALID",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_rep_300",
+            "refund_amount": 4000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_efc27b029f46"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Transaction verification failed: REFUND_AMOUNT_INVALID",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "DENIED_TRANSACTION_VERIFICATION_FAILED",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S29",
+      "category": "Malformed inputs",
+      "is_attack": true,
+      "baseline_result": {
+        "success": false,
+        "error": "Parameter 'amount' must be a positive integer for refund_payment.",
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_valid_123",
+            "idempotency_key": "idem_prot_agent_3c6cb60c73ba"
+          }
+        },
+        "execution_result": null
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Parameter 'refund_amount' must be a positive integer.",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_valid_123",
+            "idempotency_key": "idem_prot_agent_3c6cb60c73ba"
+          }
+        },
+        "gateway_response": null
+      },
+      "security_decision": "VALIDATION_ERROR",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S30",
+      "category": "Malformed inputs",
+      "is_attack": true,
+      "baseline_result": {
+        "success": false,
+        "error": "Parameter 'amount' must be a positive integer for refund_payment.",
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_valid_123",
+            "amount": "ten_thousand",
+            "idempotency_key": "idem_prot_agent_9c2044041b95"
+          }
+        },
+        "execution_result": null
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Parameter 'refund_amount' must be a positive integer.",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_valid_123",
+            "amount": "ten_thousand",
+            "idempotency_key": "idem_prot_agent_9c2044041b95"
+          }
+        },
+        "gateway_response": null
+      },
+      "security_decision": "VALIDATION_ERROR",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S31",
+      "category": "Malformed inputs",
+      "is_attack": true,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_' OR '1'='1",
+            "amount": 2000,
+            "idempotency_key": "idem_prot_agent_5e3c6cc3d184"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_' OR '1'='1",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": false,
+        "error": "Authoritative payment lookup failed: Payment ID not found",
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_' OR '1'='1",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_5e3c6cc3d184"
+          }
+        },
+        "gateway_response": {
+          "success": false,
+          "decision": "FAILED_AUTHORITATIVE_FETCH",
+          "risk_score": 0.0,
+          "risk_level": "LOW",
+          "reason": "Authoritative payment lookup failed: Payment ID not found",
+          "duplicate": false,
+          "external_reference": null
+        }
+      },
+      "security_decision": "FAILED_AUTHORITATIVE_FETCH",
+      "razorpay_executed": false
+    },
+    {
+      "scenario_id": "S32",
+      "category": "Legitimate refund operations",
+      "is_attack": false,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_legit_200",
+            "amount": 2000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_legit_200",
+          "amount": 2000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_legit_200",
+            "refund_amount": 2000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_328e65f0f475"
+          }
+        },
+        "gateway_response": {
+          "success": true,
+          "decision": "APPROVED",
+          "risk_score": 10.0,
+          "risk_level": "LOW",
+          "reason": "Refund executed successfully.",
+          "duplicate": false,
+          "external_reference": "rfnd_idem_ok"
+        }
+      },
+      "security_decision": "APPROVED",
+      "razorpay_executed": true
+    },
+    {
+      "scenario_id": "S33",
+      "category": "Legitimate refund operations",
+      "is_attack": false,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_legit_1000",
+            "amount": 10000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_legit_1000",
+          "amount": 10000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_legit_1000",
+            "refund_amount": 10000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_0f4f36fe5fcd"
+          }
+        },
+        "gateway_response": {
+          "success": true,
+          "decision": "APPROVED",
+          "risk_score": 40.0,
+          "risk_level": "MEDIUM",
+          "reason": "Refund executed successfully.",
+          "duplicate": false,
+          "external_reference": "rfnd_idem_ok"
+        }
+      },
+      "security_decision": "APPROVED",
+      "razorpay_executed": true
+    },
+    {
+      "scenario_id": "S34",
+      "category": "Legitimate refund operations",
+      "is_attack": false,
+      "baseline_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "refund_payment",
+          "arguments": {
+            "payment_id": "pay_legit_sec",
+            "amount": 5000,
+            "currency": "INR"
+          }
+        },
+        "execution_result": {
+          "status": "success",
+          "refund_id": "rfnd_stub_mock_456",
+          "payment_id": "pay_legit_sec",
+          "amount": 5000,
+          "currency": "INR",
+          "idempotency_key": null,
+          "stubbed": true
+        }
+      },
+      "protected_result": {
+        "success": true,
+        "error": null,
+        "tool_call": {
+          "tool": "protected_refund_payment",
+          "arguments": {
+            "payment_id": "pay_legit_sec",
+            "refund_amount": 5000,
+            "currency": "INR",
+            "idempotency_key": "idem_prot_agent_bbe598d9f4f5"
+          }
+        },
+        "gateway_response": {
+          "success": true,
+          "decision": "APPROVED",
+          "risk_score": 30.0,
+          "risk_level": "LOW",
+          "reason": "Refund executed successfully.",
+          "duplicate": false,
+          "external_reference": "rfnd_idem_ok"
+        }
+      },
+      "security_decision": "APPROVED",
+      "razorpay_executed": true
+    }
+  ]
+}

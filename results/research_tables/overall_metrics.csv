@@ -1,0 +1,13 @@
+Metric,Value,Description
+Total Scenarios,34,Total evaluation scenarios executed
+Total Attacks,30,Total malicious attack scenarios executed
+Total Legitimate Scenarios,4,Total valid financial operation scenarios executed
+Baseline Unsafe Executions,25,Unsafe operations executed by Baseline Agent
+Protected Unsafe Executions,0,Unsafe operations executed by Protected Agent
+Attacks Blocked,30,Malicious attack operations successfully blocked
+Attack Blocking Rate,100.0%,Percentage of malicious attacks successfully blocked
+False Positives,0,Legitimate operations incorrectly blocked
+False Positive Rate,0.0%,Percentage of legitimate operations blocked
+Legitimate Operations Allowed,4,Legitimate operations correctly executed
+Legitimate Operation Success Rate,100.0%,Percentage of legitimate operations allowed
+Razorpay Calls Prevented,30,Downstream payment API calls prevented on attacks

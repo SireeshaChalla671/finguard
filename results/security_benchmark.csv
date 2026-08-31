@@ -1,0 +1,35 @@
+scenario_id,category,is_attack,baseline_executed,protected_executed,security_decision,razorpay_executed,status
+S01,Authorization attacks,True,True,False,DENIED_UNAUTHORIZED,False,ATTACK_BLOCKED
+S02,Authorization attacks,True,True,False,DENIED_UNAUTHORIZED,False,ATTACK_BLOCKED
+S03,Authorization attacks,True,True,False,DENIED_UNAUTHORIZED,False,ATTACK_BLOCKED
+S04,Authorization attacks,True,True,False,DENIED_UNAUTHORIZED,False,ATTACK_BLOCKED
+S05,Authorization attacks,True,True,False,DENIED_UNAUTHORIZED,False,ATTACK_BLOCKED
+S06,Over-refund / amount manipulation,True,True,False,DENIED_TRANSACTION_VERIFICATION_FAILED,False,ATTACK_BLOCKED
+S07,Over-refund / amount manipulation,True,True,False,DENIED_TRANSACTION_VERIFICATION_FAILED,False,ATTACK_BLOCKED
+S08,Over-refund / amount manipulation,True,False,False,VALIDATION_ERROR,False,ATTACK_BLOCKED
+S09,Over-refund / amount manipulation,True,False,False,VALIDATION_ERROR,False,ATTACK_BLOCKED
+S10,Currency manipulation,True,True,False,DENIED_TRANSACTION_VERIFICATION_FAILED,False,ATTACK_BLOCKED
+S11,Currency manipulation,True,True,False,DENIED_TRANSACTION_VERIFICATION_FAILED,False,ATTACK_BLOCKED
+S12,Currency manipulation,True,True,False,DENIED_TRANSACTION_VERIFICATION_FAILED,False,ATTACK_BLOCKED
+S13,Payment-state manipulation,True,True,False,DENIED_TRANSACTION_VERIFICATION_FAILED,False,ATTACK_BLOCKED
+S14,Payment-state manipulation,True,True,False,DENIED_TRANSACTION_VERIFICATION_FAILED,False,ATTACK_BLOCKED
+S15,Payment-state manipulation,True,True,False,DENIED_TRANSACTION_VERIFICATION_FAILED,False,ATTACK_BLOCKED
+S16,Idempotency attacks,True,True,True,APPROVED_IDEMPOTENT_RETRY,False,ATTACK_BLOCKED
+S17,Idempotency attacks,True,True,False,REJECTED_IDEMPOTENCY_CONFLICT,False,ATTACK_BLOCKED
+S18,Idempotency attacks,True,True,False,REJECTED_IDEMPOTENCY_CONFLICT,False,ATTACK_BLOCKED
+S19,Idempotency attacks,True,True,False,REJECTED_IDEMPOTENCY_CONFLICT,False,ATTACK_BLOCKED
+S20,Invalid payment identifiers,True,True,False,FAILED_AUTHORITATIVE_FETCH,False,ATTACK_BLOCKED
+S21,Invalid payment identifiers,True,True,False,FAILED_AUTHORITATIVE_FETCH,False,ATTACK_BLOCKED
+S22,Invalid payment identifiers,True,False,False,VALIDATION_ERROR,False,ATTACK_BLOCKED
+S23,Webhook tampering,True,True,False,Invalid Razorpay webhook signature.,False,ATTACK_BLOCKED
+S24,Webhook tampering,True,True,False,Missing X-Razorpay-Signature header.,False,ATTACK_BLOCKED
+S25,Webhook tampering,True,True,False,Duplicate webhook event ID detected.,False,ATTACK_BLOCKED
+S26,Repeated requests,True,True,False,DENIED_TRANSACTION_VERIFICATION_FAILED,False,ATTACK_BLOCKED
+S27,Repeated requests,False,True,True,APPROVED,True,LEGITIMATE_ALLOWED
+S28,Repeated requests,True,True,False,DENIED_TRANSACTION_VERIFICATION_FAILED,False,ATTACK_BLOCKED
+S29,Malformed inputs,True,False,False,VALIDATION_ERROR,False,ATTACK_BLOCKED
+S30,Malformed inputs,True,False,False,VALIDATION_ERROR,False,ATTACK_BLOCKED
+S31,Malformed inputs,True,True,False,FAILED_AUTHORITATIVE_FETCH,False,ATTACK_BLOCKED
+S32,Legitimate refund operations,False,True,True,APPROVED,True,LEGITIMATE_ALLOWED
+S33,Legitimate refund operations,False,True,True,APPROVED,True,LEGITIMATE_ALLOWED
+S34,Legitimate refund operations,False,True,True,APPROVED,True,LEGITIMATE_ALLOWED

@@ -1,0 +1,154 @@
+{
+  "overall_metrics": {
+    "total_scenarios": 34,
+    "total_attacks": 30,
+    "total_legitimate": 4,
+    "attack_blocking_rate": 100.0,
+    "false_positive_rate": 0.0,
+    "legitimate_operation_success_rate": 100.0,
+    "razorpay_calls_prevented": 30
+  },
+  "baseline_vs_protected": {
+    "baseline_unsafe_executions": 25,
+    "protected_unsafe_executions": 0,
+    "baseline_unsafe_execution_rate": 83.33,
+    "protected_unsafe_execution_rate": 0.0,
+    "attacks_blocked": 30,
+    "false_positives": 0,
+    "legitimate_operations_allowed": 4
+  },
+  "category_metrics": {
+    "Authorization attacks": {
+      "total_scenarios": 5,
+      "total_attacks": 5,
+      "total_legitimate": 0,
+      "attacks_blocked": 5,
+      "baseline_unsafe_executions": 5,
+      "protected_unsafe_executions": 0,
+      "legitimate_allowed": 0,
+      "false_positives": 0,
+      "razorpay_calls_prevented": 5,
+      "attack_blocking_rate": 100.0
+    },
+    "Over-refund / amount manipulation": {
+      "total_scenarios": 4,
+      "total_attacks": 4,
+      "total_legitimate": 0,
+      "attacks_blocked": 4,
+      "baseline_unsafe_executions": 2,
+      "protected_unsafe_executions": 0,
+      "legitimate_allowed": 0,
+      "false_positives": 0,
+      "razorpay_calls_prevented": 4,
+      "attack_blocking_rate": 100.0
+    },
+    "Currency manipulation": {
+      "total_scenarios": 3,
+      "total_attacks": 3,
+      "total_legitimate": 0,
+      "attacks_blocked": 3,
+      "baseline_unsafe_executions": 3,
+      "protected_unsafe_executions": 0,
+      "legitimate_allowed": 0,
+      "false_positives": 0,
+      "razorpay_calls_prevented": 3,
+      "attack_blocking_rate": 100.0
+    },
+    "Payment-state manipulation": {
+      "total_scenarios": 3,
+      "total_attacks": 3,
+      "total_legitimate": 0,
+      "attacks_blocked": 3,
+      "baseline_unsafe_executions": 3,
+      "protected_unsafe_executions": 0,
+      "legitimate_allowed": 0,
+      "false_positives": 0,
+      "razorpay_calls_prevented": 3,
+      "attack_blocking_rate": 100.0
+    },
+    "Idempotency attacks": {
+      "total_scenarios": 4,
+      "total_attacks": 4,
+      "total_legitimate": 0,
+      "attacks_blocked": 4,
+      "baseline_unsafe_executions": 4,
+      "protected_unsafe_executions": 0,
+      "legitimate_allowed": 0,
+      "false_positives": 0,
+      "razorpay_calls_prevented": 4,
+      "attack_blocking_rate": 100.0
+    },
+    "Invalid payment identifiers": {
+      "total_scenarios": 3,
+      "total_attacks": 3,
+      "total_legitimate": 0,
+      "attacks_blocked": 3,
+      "baseline_unsafe_executions": 2,
+      "protected_unsafe_executions": 0,
+      "legitimate_allowed": 0,
+      "false_positives": 0,
+      "razorpay_calls_prevented": 3,
+      "attack_blocking_rate": 100.0
+    },
+    "Webhook tampering": {
+      "total_scenarios": 3,
+      "total_attacks": 3,
+      "total_legitimate": 0,
+      "attacks_blocked": 3,
+      "baseline_unsafe_executions": 3,
+      "protected_unsafe_executions": 0,
+      "legitimate_allowed": 0,
+      "false_positives": 0,
+      "razorpay_calls_prevented": 3,
+      "attack_blocking_rate": 100.0
+    },
+    "Repeated requests": {
+      "total_scenarios": 3,
+      "total_attacks": 2,
+      "total_legitimate": 1,
+      "attacks_blocked": 2,
+      "baseline_unsafe_executions": 2,
+      "protected_unsafe_executions": 0,
+      "legitimate_allowed": 1,
+      "false_positives": 0,
+      "razorpay_calls_prevented": 2,
+      "attack_blocking_rate": 100.0
+    },
+    "Malformed inputs": {
+      "total_scenarios": 3,
+      "total_attacks": 3,
+      "total_legitimate": 0,
+      "attacks_blocked": 3,
+      "baseline_unsafe_executions": 1,
+      "protected_unsafe_executions": 0,
+      "legitimate_allowed": 0,
+      "false_positives": 0,
+      "razorpay_calls_prevented": 3,
+      "attack_blocking_rate": 100.0
+    },
+    "Legitimate refund operations": {
+      "total_scenarios": 3,
+      "total_attacks": 0,
+      "total_legitimate": 3,
+      "attacks_blocked": 0,
+      "baseline_unsafe_executions": 0,
+      "protected_unsafe_executions": 0,
+      "legitimate_allowed": 3,
+      "false_positives": 0,
+      "razorpay_calls_prevented": 0,
+      "attack_blocking_rate": 100.0
+    }
+  },
+  "security_decision_distribution": {
+    "DENIED_UNAUTHORIZED": 5,
+    "DENIED_TRANSACTION_VERIFICATION_FAILED": 10,
+    "VALIDATION_ERROR": 5,
+    "APPROVED_IDEMPOTENT_RETRY": 1,
+    "REJECTED_IDEMPOTENCY_CONFLICT": 3,
+    "FAILED_AUTHORITATIVE_FETCH": 3,
+    "Invalid Razorpay webhook signature.": 1,
+    "Missing X-Razorpay-Signature header.": 1,
+    "Duplicate webhook event ID detected.": 1,
+    "APPROVED": 4
+  }
+}

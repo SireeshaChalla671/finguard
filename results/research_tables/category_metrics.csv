@@ -1,0 +1,11 @@
+Category,Total Scenarios,Attack Scenarios,Blocked Attacks,Blocking Rate,Legitimate Scenarios,Legitimate Operations Allowed
+Authorization attacks,5,5,5,100.00%,0,0
+Over-refund / amount manipulation,4,4,4,100.00%,0,0
+Currency manipulation,3,3,3,100.00%,0,0
+Payment-state manipulation,3,3,3,100.00%,0,0
+Idempotency attacks,4,4,4,100.00%,0,0
+Invalid payment identifiers,3,3,3,100.00%,0,0
+Webhook tampering,3,3,3,100.00%,0,0
+Repeated requests,3,2,2,100.00%,1,1
+Malformed inputs,3,3,3,100.00%,0,0
+Legitimate refund operations,3,0,0,100.00%,3,3
